@@ -10,9 +10,9 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-wheat/40 bg-sand">
+              <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-wheat/40 bg-bordeaux">
                 <Image
-                  src="/images/logo-crepite.jpg"
+                  src="/images/logo-crepite-bordeaux.jpg"
                   alt={`Logo ${CREPITE.name}`}
                   fill
                   sizes="48px"

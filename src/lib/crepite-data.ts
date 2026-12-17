@@ -17,6 +17,13 @@ export interface TourStop {
   mapsDirectionsUrl: string;
 }
 
+export interface MenuItem {
+  name: string;
+  price: string;
+  description?: string;
+  note?: string;
+}
+
 export interface EventReview {
   author: string;
   occasion: string;
@@ -79,7 +86,7 @@ export const CREPITE = {
 export const NAV_ITEMS = [
   { href: "/", label: "Accueil" },
   { href: "/tournee", label: "Tournée" },
-  { href: "/galettes-crepes", label: "Galettes & Crêpes" },
+  { href: "/galettes-crepes", label: "La Carte" },
   { href: "/traiteur", label: "Traiteur & Événements" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -155,41 +162,59 @@ export const WEEKLY_TOUR: TourStop[] = [
   },
 ];
 
-export const SPECIALTIES = [
+export const FORMULE_MENU = {
+  title: "Formule Menu",
+  price: "14 €",
+  composition: "1 Basile + 1 Crêpe + 1 Boisson",
+  drinksNote: "Eau plate ou pétillante, Fuze Tea ou Breizh Cola",
+} as const;
+
+export const GALETTES_CARTE: MenuItem[] = [
   {
-    title: "Galettes de sarrasin originales",
-    tag: "Salé · Fait maison",
-    description:
-      "Recettes créatives préparées à la minute avec des produits frais et locaux. La carte évolue au fil des saisons.",
-    highlights: [
-      "Galettes garnies originales & généreuses",
-      "Galette-saucisse bretonne (option saucisse végétale possible)",
-      "Préparation minute sur bilig au camion",
-    ],
+    name: "La Basile",
+    price: "8 €",
+    description: "Emmental français, œuf plein air, jambon blanc",
+    note: "+0,50 € / suppl. : oignons confits, chèvre, tomates confites",
   },
   {
-    title: "Crêpes sucrées & goûters",
-    tag: "Sucré · Gourmand",
-    description:
-      "Grandes crêpes fondantes au froment, servies chaudes au camion ou préparées en plateaux avec garnitures et fruits frais.",
-    highlights: [
-      "Crêpes garnies au camion",
-      "Plateaux de crêpes pliées & sauces maison pour goûters",
-      "Crêpes et galettes à l'unité sur commande",
-    ],
+    name: "La Gabin",
+    price: "8,50 €",
+    description: "Comté fondu, émincés de poulet, confit d'oignons, tomates confites",
   },
   {
-    title: "Mignardises & cocktails apéro",
-    tag: "Traiteur · Livraison possible",
-    description:
-      "Mini-galettes garnies, roulés de sarrasin, chips de blé noir et assortiments salés ou sucrés prêts à poser sur buffet.",
-    highlights: [
-      "Plateaux apéritifs et cocktails dînatoires",
-      "Boîtes traiteur prêtes à servir en entreprise ou à domicile",
-      "Livraison possible en région rennaise",
-    ],
+    name: "La Gaspard",
+    price: "9,50 €",
+    description: "Emmental, effilochés de canard, carottes fondantes au persil",
   },
-] as const;
+  {
+    name: "La Louison",
+    price: "9,50 €",
+    description:
+      "Patates douces rôties au miel, gorgonzola, noix concassées, jambon serrano",
+  },
+];
+
+export const CREPES_CARTE: MenuItem[] = [
+  { name: "Beurre – Sucre cassonade", price: "3,50 €" },
+  { name: "Nutella", price: "4 €" },
+  { name: "Caramel au beurre salé", price: "4 €" },
+  { name: "Chocolat noir maison", price: "4 €" },
+  { name: "Pâte de spéculos", price: "4 €" },
+  {
+    name: "Confitures BIO",
+    price: "4 €",
+    note: "Parfums selon disponibilités",
+  },
+];
+
+export const BOISSONS_CARTE: MenuItem[] = [
+  { name: "Eau (plate ou pétillante)", price: "2 €" },
+  { name: "Fuze Tea ou Breizh Cola", price: "2,50 €" },
+  { name: "Thé glacé BIO Charitea", price: "4 €" },
+  { name: "Limonade citron vert BIO", price: "4 €" },
+  { name: "Cidre brut Le Lamballais", price: "4 €" },
+  { name: "Bière blonde Skumenn", price: "4,50 €" },
+];
 
 export const EVENT_REVIEWS: EventReview[] = [
   {
@@ -244,17 +269,19 @@ export function buildFoodEstablishmentJsonLd() {
     "@type": "FoodEstablishment",
     name: `${CREPITE.name} (${CREPITE.brandAlt})`,
     description:
-      "Food-truck de crêpes et galettes originales maison à Rennes, Cesson-Sévigné, Saint-Grégoire et Betton. Prestations food-truck et traiteur événementiel (entreprises, mariages, anniversaires, baptêmes) en Ille-et-Vilaine.",
+      "Food-truck de crêpes et galettes originales maison à Rennes, Cesson-Sévigné, Saint-Grégoire et Betton. Galettes dès 8 €, formule menu à 14 €, prestations food-truck et traiteur événementiel en Ille-et-Vilaine.",
     url: SITE_URL,
     telephone: CREPITE.phone.e164,
     email: CREPITE.email.display,
+    priceRange: "€",
     servesCuisine: ["Crêpes", "Galettes bretonnes", "Traiteur événementiel"],
     image: [
       `${SITE_URL}/images/melinda-crepite.webp`,
       `${SITE_URL}/images/remorque-crepite.jpg`,
+      `${SITE_URL}/images/galette-louison.jpg`,
       `${SITE_URL}/images/buffet-traiteur.jpg`,
     ],
-    logo: `${SITE_URL}/images/logo-crepite.jpg`,
+    logo: `${SITE_URL}/images/logo-crepite-bordeaux.jpg`,
     address: {
       "@type": "PostalAddress",
       streetAddress: CREPITE.address.street,

@@ -65,14 +65,24 @@ export default function TraiteurPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-linen/20 bg-bilig">
+            <div className="grid grid-cols-12 gap-3.5 lg:col-span-6">
+              <div className="relative col-span-7 aspect-[4/5] overflow-hidden rounded-3xl border border-linen/20 bg-bilig">
                 <Image
                   src="/images/remorque-crepite.jpg"
                   alt={`Remorque food-truck ${CREPITE.name} privatisable pour vos événements en Ille-et-Vilaine`}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 58vw, 30vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="relative col-span-5 aspect-[4/5] overflow-hidden rounded-3xl border border-linen/20 bg-bilig">
+                <Image
+                  src="/images/remorque-ballons.jpg"
+                  alt={`Privatisation événementielle de la remorque bordeaux ${CREPITE.name} sous arche de ballons`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 42vw, 20vw"
                   className="object-cover object-center"
                 />
               </div>

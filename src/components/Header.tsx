@@ -19,9 +19,9 @@ export function Header() {
           onClick={() => setOpen(false)}
           className="group flex items-center gap-3"
         >
-          <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-bordeaux/30 bg-sand transition-transform group-hover:scale-105">
+          <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-bordeaux/30 bg-bordeaux transition-transform group-hover:scale-105">
             <Image
-              src="/images/logo-crepite.jpg"
+              src="/images/logo-crepite-bordeaux.jpg"
               alt={`Logo officiel ${CREPITE.name}`}
               fill
               sizes="44px"

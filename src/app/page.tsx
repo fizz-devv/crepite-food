@@ -86,12 +86,12 @@ export default function HomePage() {
               </div>
 
               <p className="mt-5 text-xs font-medium text-muted-warm">
-                Lundi au jeudi midi (Rennes, Cesson-Sévigné, Saint-Grégoire) ·
-                Traiteur &amp; livraisons sur devis
+                Galettes dès 8&nbsp;€ · Formule Menu 14&nbsp;€ · Tournée lun.–jeu.
+                midi &amp; privatisations sur devis
               </p>
             </div>
 
-            {/* Composition 2 vraies photos : remorque bordeaux + auvent paille en service */}
+            {/* Composition 3 vraies photos : remorque bordeaux, auvent paille et galette La Louison */}
             <div className="grid grid-cols-12 gap-3.5 lg:col-span-6">
               <div className="relative col-span-12 aspect-[3/2] overflow-hidden rounded-3xl border border-line-warm bg-bilig shadow-sm">
                 <Image
@@ -115,9 +115,10 @@ export default function HomePage() {
               </div>
               <div className="relative col-span-6 aspect-[4/3] overflow-hidden rounded-2xl border border-line-warm bg-bilig shadow-sm">
                 <Image
-                  src="/images/buffet-traiteur.jpg"
-                  alt={`Buffet traiteur ${CREPITE.name} : mini-galettes garnies, roulés de sarrasin et chips de blé noir`}
+                  src="/images/galette-louison.jpg"
+                  alt={`Galette de sarrasin maison La Louison — patates douces rôties, gorgonzola, noix et jambon serrano — ${CREPITE.name}`}
                   fill
+                  priority
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover object-center"
                 />

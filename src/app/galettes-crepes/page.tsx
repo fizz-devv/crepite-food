@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Instagram, Phone } from "lucide-react";
-import { CREPITE, SPECIALTIES } from "@/lib/crepite-data";
+import { ArrowRight, Instagram, Leaf, Phone } from "lucide-react";
+import {
+  BOISSONS_CARTE,
+  CREPES_CARTE,
+  CREPITE,
+  FORMULE_MENU,
+  GALETTES_CARTE,
+} from "@/lib/crepite-data";
 
 export const metadata: Metadata = {
-  title: "Galettes, Crêpes Maison & Plateaux — Rennes / Betton",
+  title: "La Carte — Galettes Sarrasin, Crêpes Froment & Boissons",
   description:
-    "Découvrez la cuisine maison de Crépite : galettes de sarrasin aux recettes originales, galettes-saucisses (option végétale), crêpes sucrées garnies, plateaux mignardises apéro et goûters sucrés à Rennes.",
+    "Carte saisonnière de Crépite à Rennes : galettes de sarrasin maison dès 8 € (La Basile, La Gabin, La Gaspard, La Louison), crêpes froment dès 3,50 €, cidre Le Lamballais, bière Skumenn et Formule Menu à 14 €.",
   alternates: {
     canonical: "/galettes-crepes",
   },
@@ -16,145 +22,228 @@ export const metadata: Metadata = {
 export default function GalettesCrepesPage() {
   return (
     <main id="contenu-principal" className="flex-1">
-      {/* Bloc 1 — En-tête + photo réelle goûter crêpes & buffet */}
+      {/* Bloc 1 — En-tête + Formule Menu 14 € */}
       <section className="border-b border-line-warm bg-bilig py-10 text-linen sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-wheat">
-                Produits frais &amp; locaux · Fait maison
+                Carte Automne · Produits frais &amp; locaux
               </p>
               <h1 className="mt-2 font-serif text-4xl font-bold tracking-tight text-linen sm:text-5xl">
-                Galettes de sarrasin &amp; crêpes originales
+                Galettes de sarrasin &amp; crêpes maison
               </h1>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-linen/80">
-                Chaque recette est cuisinée maison avec des ingrédients frais et
-                locaux. La carte du camion se renouvelle régulièrement au fil
-                des saisons.
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-linen/15 bg-bilig-soft">
-                <Image
-                  src="/images/plateau-crepes-gouter.jpg"
-                  alt={`Plateaux de crêpes sucrées pliées, brochettes de fruits frais et garnitures — ${CREPITE.name}`}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Bloc 2 — Les 3 piliers vérifiés (sans inventer de tarifs non publiés) */}
-      <section className="border-b border-line-warm bg-linen py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {SPECIALTIES.map((item) => (
-              <article
-                key={item.title}
-                className="flex flex-col justify-between rounded-3xl border border-line-warm bg-sand/55 p-6 sm:p-7"
-              >
-                <div>
-                  <span className="inline-block rounded-full bg-bordeaux px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-linen">
-                    {item.tag}
-                  </span>
-                  <h2 className="mt-4 font-serif text-3xl font-bold leading-tight text-bilig">
-                    {item.title}
-                  </h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-warm">
-                    {item.description}
-                  </p>
-
-                  <ul className="mt-5 space-y-2.5 border-t border-line-warm pt-4 text-sm text-bilig">
-                    {item.highlights.map((line) => (
-                      <li key={line} className="flex items-start gap-2.5">
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-bordeaux"
-                          aria-hidden="true"
-                        />
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Bloc 3 — Ardoise du moment & galerie réelle */}
-      <section className="bg-sand/65 py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-8 rounded-3xl border border-line-warm bg-linen p-6 sm:p-8 lg:grid-cols-12">
-            <div className="grid grid-cols-2 gap-3.5 lg:col-span-6">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-line-warm bg-bilig">
-                <Image
-                  src="/images/plateau-apero-galettes.jpg"
-                  alt={`Mini-galettes garnies de crèmes et mousses maison — ${CREPITE.name}`}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-center"
-                />
-              </div>
-              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-line-warm bg-bilig">
-                <Image
-                  src="/images/buffet-traiteur.jpg"
-                  alt={`Roulés de galettes, mini-blinis et chips de sarrasin maison — ${CREPITE.name}`}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-bordeaux">
-                Recettes &amp; tarifs de la semaine
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-bold text-bilig sm:text-4xl">
-                L&apos;ardoise évolue chaque semaine
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-warm">
-                Pour découvrir les recettes originales du moment, les
-                suggestions de saison ou commander des crêpes et galettes à
-                l&apos;unité, suivez{" "}
-                <strong className="font-semibold text-bilig">
-                  {CREPITE.links.instagramHandle}
-                </strong>{" "}
-                ou appelez directement Mélinda.
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-3">
+                Des recettes originales préparées minute au camion. La carte
+                évolue au rythme des saisons — retrouvez les suggestions du
+                moment sur{" "}
                 <a
                   href={CREPITE.links.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-bordeaux px-5 py-3 text-xs font-bold uppercase tracking-wider text-linen transition-colors hover:bg-bordeaux-dark"
+                  className="font-semibold text-wheat underline underline-offset-2"
                 >
-                  <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Voir sur {CREPITE.links.instagramHandle}</span>
+                  {CREPITE.links.instagramHandle}
                 </a>
+                .
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-3xl border border-wheat/30 bg-bordeaux p-6 text-linen shadow-sm">
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-wheat">
+                    {FORMULE_MENU.title}
+                  </p>
+                  <p className="font-serif text-4xl font-bold text-wheat">
+                    {FORMULE_MENU.price}
+                  </p>
+                </div>
+                <p className="mt-2 text-base font-semibold text-linen">
+                  {FORMULE_MENU.composition}
+                </p>
+                <p className="mt-1 text-xs text-linen/75">
+                  Boisson au choix : {FORMULE_MENU.drinksNote}.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bloc 2 — Galettes Sarrasin (transcrites de la Carte Automne) + photo réelle La Louison */}
+      <section className="border-b border-line-warm bg-linen py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-start gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <div className="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-bordeaux">
+                    Salé · Blé noir
+                  </p>
+                  <h2 className="mt-1 font-serif text-4xl font-bold text-bilig">
+                    Galettes Sarrasin
+                  </h2>
+                </div>
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-line-warm bg-sand px-3 py-1 text-xs font-semibold text-slate-warm">
+                  <Leaf
+                    className="h-3.5 w-3.5 text-emerald-700"
+                    aria-hidden="true"
+                  />
+                  <span>Adaptables en version végé sur demande</span>
+                </p>
+              </div>
+
+              <ul className="mt-6 divide-y divide-line-warm rounded-3xl border border-line-warm bg-sand/45 px-5 sm:px-7">
+                {GALETTES_CARTE.map((item) => (
+                  <li key={item.name} className="py-5">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="font-serif text-2xl font-bold text-bilig">
+                        {item.name}
+                      </h3>
+                      <span className="shrink-0 font-serif text-2xl font-bold text-bordeaux">
+                        {item.price}
+                      </span>
+                    </div>
+                    {item.description ? (
+                      <p className="mt-1 text-sm text-slate-warm">
+                        {item.description}
+                      </p>
+                    ) : null}
+                    {item.note ? (
+                      <p className="mt-1.5 text-xs font-medium text-muted-warm">
+                        {item.note}
+                      </p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 lg:col-span-4 lg:grid-cols-1">
+              <figure className="overflow-hidden rounded-3xl border border-line-warm bg-sand/50">
+                <div className="relative aspect-[4/5] bg-bilig">
+                  <Image
+                    src="/images/galette-louison.jpg"
+                    alt="Galette de sarrasin La Louison : patates douces rôties au miel, gorgonzola, noix concassées et jambon serrano — Crépite"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <figcaption className="px-4 py-3 text-xs font-medium text-slate-warm">
+                  <strong className="text-bilig">La Louison</strong> — patates
+                  douces au miel, gorgonzola, noix &amp; serrano
+                </figcaption>
+              </figure>
+
+              <figure className="overflow-hidden rounded-3xl border border-line-warm bg-sand/50">
+                <div className="relative aspect-[4/4] bg-bilig">
+                  <Image
+                    src="/images/crepe-framboises.jpg"
+                    alt="Crêpe froment maison garnie — Crépite Food à Rennes"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <figcaption className="px-4 py-3 text-xs font-medium text-slate-warm">
+                  <strong className="text-bilig">Crêpes froment</strong> —
+                  pâte maison &amp; garnitures gourmandes
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bloc 3 — Crêpes Froment & Boissons locales */}
+      <section className="bg-sand/65 py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <article className="rounded-3xl border border-line-warm bg-linen p-6 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-bordeaux">
+                Sucré · Fait maison
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-bold text-bilig">
+                Crêpes Froment
+              </h2>
+
+              <ul className="mt-5 divide-y divide-line-warm">
+                {CREPES_CARTE.map((item) => (
+                  <li
+                    key={item.name}
+                    className="flex items-baseline justify-between gap-4 py-3.5"
+                  >
+                    <div>
+                      <p className="text-sm font-semibold text-bilig">
+                        {item.name}
+                      </p>
+                      {item.note ? (
+                        <p className="text-xs text-muted-warm">{item.note}</p>
+                      ) : null}
+                    </div>
+                    <span className="shrink-0 font-serif text-xl font-bold text-bordeaux">
+                      {item.price}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="flex flex-col justify-between rounded-3xl border border-line-warm bg-linen p-6 sm:p-8">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-bordeaux">
+                  Sélection bretonne &amp; bio
+                </p>
+                <h2 className="mt-1 font-serif text-3xl font-bold text-bilig">
+                  Boissons
+                </h2>
+
+                <ul className="mt-5 divide-y divide-line-warm">
+                  {BOISSONS_CARTE.map((item) => (
+                    <li
+                      key={item.name}
+                      className="flex items-baseline justify-between gap-4 py-3.5"
+                    >
+                      <p className="text-sm font-semibold text-bilig">
+                        {item.name}
+                      </p>
+                      <span className="shrink-0 font-serif text-xl font-bold text-bordeaux">
+                        {item.price}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-2.5 border-t border-line-warm pt-5">
                 <a
                   href={CREPITE.phone.href}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-bordeaux/25 bg-sand px-5 py-3 text-xs font-bold uppercase tracking-wider text-bordeaux transition-colors hover:bg-bordeaux hover:text-linen"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-bordeaux px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-linen transition-colors hover:bg-bordeaux-dark"
                 >
-                  <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{CREPITE.phone.display}</span>
+                </a>
+                <a
+                  href={CREPITE.links.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-bordeaux/25 bg-sand px-4 py-2.5 text-xs font-bold text-bordeaux transition-colors hover:bg-bordeaux hover:text-linen"
+                >
+                  <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{CREPITE.links.instagramHandle}</span>
                 </a>
                 <Link
                   href="/traiteur"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-3 text-xs font-bold uppercase tracking-wider text-bilig hover:text-bordeaux"
+                  className="inline-flex items-center justify-center gap-1 rounded-full px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-bilig hover:text-bordeaux"
                 >
-                  <span>Devis événements</span>
+                  <span>Devis traiteur</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>
